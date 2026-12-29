@@ -1,13 +1,9 @@
 {
-  // Undergraduate pass-outs in computing, India: Computer Engineering + Information Technology + IT & Computer.
-  // AISHE final reports 2011-12 to 2023-24 (table 35 or 36, by discipline). Year = the one the academic year ended in.
-  // [year, women, all graduates]
-  const DATA = [
-    [2012, 171368, 382975], [2013, 183549, 399325], [2014, 180495, 389770], [2015, 190029, 394743],
-    [2016, 190039, 388653], [2017, 190350, 371344], [2018, 180383, 352012], [2019, 175847, 353874],
-    [2020, 181045, 384117], [2021, 190662, 458594], [2022, 192129, 475681], [2023, 193280, 493351],
-    [2024, 202649, 533458],
-  ];
+  // Fill this in once the 2027 date is fixed, e.g. '2027-03-20'. The page then shows the date and counts down to it.
+  const START = '';
+
+  // [year, date] for each edition the wave visits
+  const EDITIONS = [[2024, '27 April'], [2025, '29 March'], [2026, '21 and 22 March'], [2027, 'Dates to come']];
 
   const $ = s => document.querySelector(s);
   const NS = 'http://www.w3.org/2000/svg';
@@ -15,11 +11,10 @@
   const mix = (a, b, t) => a + (b - a) * t;
   const ease = t => t * t * (3 - 2 * t);
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const FIRST = DATA[0][0], LAST = DATA[DATA.length - 1][0], SPAN = LAST - FIRST;
-  const share = DATA.map(([, w, all]) => w / all);
+  const FIRST = EDITIONS[0][0], LAST = EDITIONS.at(-1)[0];
 
   /* ---------- the Figma wave, sampled so it can move ---------- */
-  const N = 288; // 24 points per year
+  const N = 240;
   const heroCurve = (() => {
     const path = document.createElementNS(NS, 'path');
     // Vector 1 from the frame, surface only, left to right
@@ -36,19 +31,9 @@
     return out;
   })();
 
-  // Smooth curve through every yearly value
-  const shareAt = year => {
-    const t = clamp(year - FIRST, 0, SPAN), i = Math.min(Math.floor(t), SPAN - 1), f = t - i;
-    const p = k => share[clamp(k, 0, SPAN)];
-    const [a, b, c, d] = [p(i - 1), p(i), p(i + 1), p(i + 2)];
-    return b + .5 * f * (c - a + f * (2 * a - 5 * b + 4 * c - d + f * (3 * (b - c) + d - a)));
-  };
-
-  const chartCurve = Array.from({ length: N + 1 }, (_, i) => shareAt(FIRST + i / N * SPAN));
-
   /* ---------- scroll script, in screens scrolled ---------- */
   const FULL = .95, DOWN = 1.75;
-  const KEYS = [[2, 2012], [3, 2017], [3.45, 2017], [4.4, 2021], [4.85, 2021], [5.6, 2024]];
+  const KEYS = [[2.3, 2024], [3.1, 2025], [3.5, 2025], [4.3, 2026], [4.7, 2026], [5.5, 2027]];
   const yearAt = s => {
     for (let i = 1; i < KEYS.length; i++) {
       const [s0, y0] = KEYS[i - 1], [s1, y1] = KEYS[i];
@@ -56,16 +41,15 @@
     }
     return LAST;
   };
-  const stepAt = s => s < 2.4 ? 0 : s < 3.6 ? 1 : s < 5.05 ? 2 : 3;
 
   const stage = $('.stage'), story = $('.story'), h1 = $('h1'), tides = $('.tides'), airs = document.querySelectorAll('.bubbles');
-  const front = $('.front'), back = $('.back'), trail = $('.trail'), buoy = $('.buoy');
-  const half = $('.half'), ticks = $('.ticks'), intro = $('.intro'), read = $('.read');
-  const yearEl = $('.year'), shareEl = $('.share'), captions = $('.steps'), steps = [...captions.children];
-  let W, H, tall, scale, base;
+  const front = $('.front'), back = $('.back'), buoy = $('.buoy');
+  const ticks = $('.ticks'), intro = $('.intro'), read = $('.read');
+  const yearEl = $('.year'), whenEl = $('.when'), captions = $('.steps'), steps = [...captions.children];
+  let W, H, tall, base, level, edge;
 
-  const TICKS = [2012, 2017, 2021, 2024];
-  ticks.innerHTML = TICKS.map(y => `<line/><text>${y}</text>`).join('');
+  ticks.innerHTML = EDITIONS.map(([y]) => `<line/><text>${y}</text>`).join('');
+  const berth = year => mix(edge, W - edge, (year - FIRST) / (LAST - FIRST));   // where an edition sits across the screen
 
   const water = $('.water'), deep = $('.deep-bubbles');
   let ocean = makeOcean(water, N);
@@ -74,23 +58,15 @@
   const layout = () => {
     W = stage.clientWidth; H = stage.clientHeight;
     tall = matchMedia('(max-width: 720px), (max-aspect-ratio: 4/5)').matches;
-    scale = tall ? 1.15 : 1.25;                 // height of 100%, in stage heights
+    level = H * (tall ? .74 : .66);              // the sea once it has settled
+    edge = tall ? 48 : W * .12;
     // where the hero wave meets the left edge: always clear of the headline
     base = Math.min(.7, Math.max(tall ? .47 : .57, (h1.offsetTop + h1.offsetHeight) / H + (ocean ? .12 : .075)));
 
-    const y50 = H * (1 - .5 * scale), g = parseFloat(getComputedStyle(h1).left);
-    half.firstChild.setAttribute('x2', W);
-    half.firstChild.setAttribute('y1', y50); half.firstChild.setAttribute('y2', y50);
-    half.lastChild.setAttribute('x', W - g); half.lastChild.setAttribute('y', y50 - (tall ? 18 : 10));
-
-    TICKS.forEach((y, i) => {
-      const x = (y - FIRST) / SPAN * W, line = ticks.children[i * 2], text = ticks.children[i * 2 + 1];
-      const end = i === TICKS.length - 1;
-      line.setAttribute('x1', x); line.setAttribute('x2', x);
-      line.setAttribute('y1', H * (1 - shareAt(y) * scale)); line.setAttribute('y2', i && !end ? H - 42 : H);
-      text.setAttribute('x', !i ? Math.min(g, 24) : end ? W - 16 : x);
-      text.setAttribute('y', H - 18);
-      text.setAttribute('text-anchor', !i ? 'start' : end ? 'end' : 'middle');
+    EDITIONS.forEach(([y], i) => {
+      const line = ticks.children[i * 2], text = ticks.children[i * 2 + 1];
+      line.setAttribute('x1', berth(y)); line.setAttribute('x2', berth(y)); line.setAttribute('y2', H - 58);
+      text.setAttribute('x', berth(y)); text.setAttribute('y', H - 28);
     });
 
     tides.style.transform = '';
@@ -125,18 +101,22 @@
     return 1 - (1 - Math.pow(1 - k, 2.2)) * ease(clamp(k * 3));
   };
 
-  let shownYear, shownStep;
+  let shownStep;
   const draw = now => {
     const s = follow(now);
     const t = calm.matches ? 0 : now / 1000;
-    const year = yearAt(s), chart = ease(clamp((s - FULL) / (DOWN - FULL)));
-    const chop = calm.matches ? 0 : H * .009 * (1 - chart) * (1 + 1.2 * clamp(s * 2));
+    const year = yearAt(s), settled = ease(clamp((s - FULL) / (DOWN - FULL)));
+    const chop = calm.matches ? 0 : H * .009 * (1 + 1.2 * clamp(s * 2) * (1 - settled));
     const fronts = [], backs = [];
+    const slosh = u => chop * (Math.sin(u * 7 - t * .9) + .6 * Math.sin(u * 13 + t * .6));
+    // The swell that carries the buoy from one edition to the next
+    const at = berth(year) / W, wide = tall ? .3 : .17;
+    const crest = u => level - H * .1 * Math.exp(-(((u - at) / wide) ** 2)) + H * .012 * Math.sin(u * 5 + 1);
 
-    // WebGL draws the sea until it covers the screen; from there the flat SVG shape takes over as the chart
+    // WebGL draws the sea until it covers the screen; from there the flat SVG shape takes over
     if (ocean?.lost) ocean = null;
     const sea = ocean && s < FULL;
-    const turn = ease(clamp((s / FULL - .68) / .28));   // blue sea to crimson chart
+    const turn = ease(clamp((s / FULL - .68) / .28));   // blue sea to crimson
     water.style.visibility = sea ? 'visible' : 'hidden';
     front.style.visibility = back.style.visibility = sea ? 'hidden' : 'visible';
     if (sea) {
@@ -149,7 +129,6 @@
 
     if (!sea) for (let i = 0; i <= N; i++) {
       const u = i / N;
-      const swell = chop * (Math.sin(u * 7 - t * .9) + .6 * Math.sin(u * 13 + t * .6));
       const rest = H * (base + heroCurve[i] * (tall ? .75 : .9));
       let y, lift;
       if (s < FULL) {
@@ -157,10 +136,10 @@
         y = mix(rest, -H * .1, up); lift = H * .05;
       } else {
         const dn = ease(clamp((s - FULL) / (DOWN - FULL) * 1.3 - (1 - u) * .3));
-        y = mix(-H * .1, H * (1 - chartCurve[i] * scale), dn); lift = H * .05 * (1 - dn);
+        y = mix(-H * .1, crest(u), dn); lift = H * mix(.05, .022, dn);
       }
       const x = (u * W).toFixed(1);
-      fronts.push(x + ' ' + (y + swell).toFixed(1));
+      fronts.push(x + ' ' + (y + slosh(u)).toFixed(1));
       backs.push(x + ' ' + (y - lift + chop * Math.sin(u * 9 + t * .7 + 2) * 1.2).toFixed(1));
     }
     const close = `L${W} ${H + 2}L0 ${H + 2}Z`;
@@ -172,38 +151,35 @@
       back.setAttribute('d', 'M' + backs.join('L') + close);
     }
 
-    // Headline and chart swap while the water covers the screen
+    // Headline and editions swap while the water covers the screen
     const under = s >= FULL;
     h1.style.visibility = under ? 'hidden' : 'visible';
     airs.forEach(el => { el.style.visibility = h1.style.visibility; });
     deep.style.opacity = clamp(1 - s * 2.6);
     if (!under) bubbles.draw(t, calm.matches);
-    read.style.visibility = half.style.visibility = under ? 'visible' : 'hidden';
+    read.style.visibility = under ? 'visible' : 'hidden';
     captions.style.opacity = clamp((s - 1.5) / .15);   // wait for the water to clear the words
     intro.style.opacity = clamp(1 - s * 2.6);
     intro.style.visibility = s > .4 ? 'hidden' : 'visible';
     if (!under) tides.style.transform = `translateY(${(Math.sin(t * .9) * .022).toFixed(4)}em) rotate(${(Math.sin(t * .9 + 1) * 1.1).toFixed(3)}deg)`;
 
-    // Buoy, trail and year labels arrive once the chart has settled
+    // Buoy and year labels arrive once the water has settled
     const shown = clamp((s - DOWN) / .15);
-    ticks.style.opacity = trail.style.opacity = buoy.style.opacity = shown;
+    ticks.style.opacity = buoy.style.opacity = shown;
     if (shown) {
-      const end = (year - FIRST) / SPAN, pts = [];
-      const at = u => (u * W).toFixed(1) + ' ' + (H * (1 - shareAt(FIRST + u * SPAN) * scale)).toFixed(1);
-      for (let i = 0; i / N < end; i++) pts.push((i / N * W).toFixed(1) + ' ' + (H * (1 - chartCurve[i] * scale)).toFixed(1));
-      pts.push(at(end));
-      trail.setAttribute('d', 'M' + pts.join('L'));
-      const [bx, by] = at(end).split(' ');
-      buoy.setAttribute('cx', clamp(+bx, 14, W - 14));
-      buoy.setAttribute('cy', by - (calm.matches ? 0 : Math.sin(t * 2) * 1.5));
+      EDITIONS.forEach(([y], i) => { const u = berth(y) / W; ticks.children[i * 2].setAttribute('y1', crest(u) + slosh(u)); });
+      const slope = (crest(at + .01) + slosh(at + .01) - crest(at - .01) - slosh(at - .01)) / (.02 * W);
+      buoy.setAttribute('cx', at * W + slope * 6);
+      buoy.setAttribute('cy', crest(at) + slosh(at) - 5);
     }
 
-    const y = Math.round(year), step = stepAt(s);
-    if (y !== shownYear) {
-      shownYear = y; yearEl.textContent = y;
-      shareEl.textContent = (share[y - FIRST] * 100).toFixed(1) + '%';
+    const step = Math.round(year) - FIRST;
+    if (step !== shownStep) {
+      shownStep = step;
+      [yearEl.textContent, whenEl.textContent] = EDITIONS[step];
+      steps.forEach((p, i) => p.classList.toggle('on', i === step));
+      ticks.querySelectorAll('text').forEach((el, i) => el.classList.toggle('on', i === step));
     }
-    if (step !== shownStep) { shownStep = step; steps.forEach((p, i) => p.classList.toggle('on', i === step)); }
   };
 
   let onScreen = true, queued = false;
@@ -230,19 +206,29 @@
     requestAnimationFrame(go);
   });
 
-  /* ---------- the two classes, one bubble per 5,000 graduates ---------- */
-  const cluster = (id, women, all) => {
-    const R = Math.sqrt(all) + .6;
-    const svg = $(id);
-    svg.setAttribute('viewBox', `${-R} ${-R} ${2 * R} ${2 * R}`);
-    svg.innerHTML = Array.from({ length: all }, (_, i) => {
-      const r = Math.sqrt(i + .5), a = i * 2.399963;
-      return `<circle class="${i < women ? 'w' : 'm'}" cx="${(r * Math.cos(a)).toFixed(2)}" cy="${(r * Math.sin(a)).toFixed(2)}" r=".74"/>`;
-    }).join('');
+  /* ---------- the bar at the top: out of the way while the water rises, solid after that ---------- */
+  const bar = $('.bar'), menu = $('.menu');
+  const place = () => {
+    const s = scrollY / innerHeight;
+    bar.classList.toggle('away', s > .2 && s < 1.6);
+    bar.classList.toggle('solid', s >= 1.6);
   };
-  cluster('#c2017', 38, 74);
-  cluster('#c2024', 41, 107);
+  addEventListener('scroll', place, { passive: true });
+  place();
+  const open = on => { menu.setAttribute('aria-expanded', on); bar.classList.toggle('open', on); };
+  menu.addEventListener('click', () => open(menu.getAttribute('aria-expanded') !== 'true'));
+  $('nav').addEventListener('click', e => { if (e.target.closest('a')) open(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); menu.focus(); } });
 
-  $('#rows').innerHTML = DATA.map(([y, w, all]) =>
-    `<tr><td>${y}</td><td>${w.toLocaleString('en-IN')}</td><td>${all.toLocaleString('en-IN')}</td><td>${(w / all * 100).toFixed(1)}%</td></tr>`).join('');
+  /* ---------- the date, once there is one ---------- */
+  if (START) {
+    const day = new Date(START + 'T00:00:00+05:30');
+    const text = day.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' });
+    const left = Math.ceil((day - Date.now()) / 864e5);
+    $('.date').textContent = text + '.';
+    $('.date-big').textContent = text;
+    $('.tba').textContent = 'Speakers';
+    $('.count').textContent = left > 1 ? `${left} days to go.` : left === 1 ? 'Tomorrow.' : left === 0 ? 'Today.' : 'Thank you for coming.';
+    EDITIONS[3][1] = day.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', timeZone: 'Asia/Kolkata' });
+  }
 }

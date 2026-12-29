@@ -1,19 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tides of tech</title>
-<meta name="claude:search" content="A scroll story about women's share of India's computing degrees from 2012 to 2024. It opens on a foaming blue sea that draws back from the headline. The reader scrolls, the sea rises again, turns crimson and settles into an area chart that plays through the years. Pink, crimson and blue, with Bodoni lettering and glassy bubbles. Also: data story, scrollytelling, women in tech statistics.">
+<title>WiCSCon 2027: How are the tides of tech changing?</title>
+<meta name="claude:search" content="Website for WiCSCon 2027, the student-led conference by the Women in Computing Society at Ashoka University. It opens on a foaming blue sea under the headline How are the tides of tech changing. Scrolling, the water turns crimson and a wave carries a buoy through the 2024, 2025, 2026 and 2027 editions. Below: about, conference details, past speakers in glassy bubbles, 2025 schedule, competitions, sponsors, team and FAQs. Pink, crimson and navy, with Bodoni lettering. Also: event site, women in tech, hackathon.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Women's share of India's computing degrees, 2012 to 2024, drawn as one wave.">
+<meta name="description" content="WiCSCon is the student-led conference on inclusivity and diversity in computer science, held at Ashoka University by the Women in Computing Society.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;700&family=Story+Script&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#about">Skip to the conference details</a>
+<header class="bar">
+  <a class="mark" href="#top">WiCSCon 2027</a>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#editions">Past editions</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#competitions">Competitions</a>
+      <a href="#sponsors">Sponsors</a>
+      <a href="#faqs">FAQs</a>
+      <a class="pill" href="https://www.instagram.com/wics.ashoka/">Get updates</a>
+  </nav>
+</header>
 <main>
-  <section class="story" id="story" aria-label="Women's share of India's computing degrees, 2012 to 2024">
+  <section class="story" id="story" aria-label="WiCSCon, 2024 to 2027">
+    <span class="mooring" id="editions"></span>
     <div class="stage">
       <div class="bubbles behind" aria-hidden="true"></div>
 
@@ -22,12 +37,12 @@
       <div class="bubbles infront" aria-hidden="true"></div>
 
       <div class="read">
-        <p class="now" aria-hidden="true"><span class="year">2012</span><span class="share">44.7%</span></p>
+        <p class="now" aria-hidden="true"><span class="year">2024</span><span class="when">27 April</span></p>
         <div class="steps">
-          <p class="on">In 2012, women earned close to half of India’s computing degrees: 1.71 lakh out of 3.83 lakh.</p>
-          <p>The tide kept coming in. By 2017, more than half of all computing graduates were women.</p>
-          <p>Then it turned. Four years later the share had fallen by almost ten points.</p>
-          <p>It is still going out, more slowly now. 2024 is the lowest point of the thirteen years shown.</p>
+          <p class="on"><span class="sr">2024.</span> <b>Tech, with a purpose.</b> The first edition drew more than 300 registrations, for a panel on the myth of meritocracy in STEM, workshops on data, bots and digital accessibility, and a closing keynote by Ritcha Ranjan of Microsoft.</p>
+          <p><span class="sr">2025.</span> <b>Innovation at the intersection.</b> More than 200 people came for a panel on who governs AI, workshops, research talks and a keynote by Anna Roy of NITI Aayog.</p>
+          <p><span class="sr">2026.</span> <b>Designing tomorrow, today.</b> The first two-day edition, with speakers from Microsoft AI, Evolve AI and Neysa AI, and competitions with a prize pool of over ₹1 lakh.</p>
+          <p><span class="sr">2027.</span> <b>How are the tides of tech changing?</b> The fourth edition. <span class="tba">Dates, speakers</span> and registration are still to be announced.</p>
         </div>
       </div>
 
@@ -35,52 +50,217 @@
       <div class="deep-bubbles" aria-hidden="true"></div>
 
       <svg class="sea" aria-hidden="true">
-        <g class="half"><line/><text>Half of all graduates</text></g>
         <path class="back"/>
         <path class="front"/>
         <g class="ticks"></g>
-        <path class="trail"/>
-        <circle class="buoy" r="11"/>
+        <circle class="buoy" r="13"/>
       </svg>
 
       <div class="intro">
-        <p>Follow women’s share of India’s computing degrees from 2012 to 2024.</p>
-        <a href="#story" class="start">Start in 2012
-          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
-        </a>
+        <p><b>WiCSCon 2027</b> The student-led conference on inclusivity and diversity in computer science. Ashoka University, Sonipat. <span class="date">Dates to be announced.</span></p>
+        <div class="acts">
+          <a class="pill" href="https://www.instagram.com/wics.ashoka/">Get updates</a>
+          <a class="start" href="#editions">See past editions
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="deep">
+  <section class="navy from-crimson">
     <svg class="swell" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
-    <div class="wrap">
-      <h2>From 2017 to 2024, women graduating in computing grew by 6%. Men grew by 83%.</h2>
-      <p class="key">Each bubble is 5,000 graduates. The solid ones are women.</p>
-      <div class="classes">
-        <figure>
-          <svg id="c2017" role="img" aria-label="74 bubbles, 38 of them solid"></svg>
-          <figcaption><b>2017</b>1,90,350 women in a class of 3,71,344</figcaption>
-        </figure>
-        <figure>
-          <svg id="c2024" role="img" aria-label="107 bubbles, 41 of them solid"></svg>
-          <figcaption><b>2024</b>2,02,649 women in a class of 5,33,458</figcaption>
-        </figure>
+    <div class="wrap about" id="about">
+      <div>
+        <h2>About WiCS and WiCSCon</h2>
+        <p>The Women in Computing Society (WiCS) at Ashoka University has worked since 2016 to make computer science and STEM more accessible to women and other non-cis-male people. It runs workshops, mentorship sessions, hackathons and alumni events, and it welcomes beginners.</p>
+        <p>WiCSCon is its conference. Students, academics and people from the tech industry meet at Ashoka for panels, talks, workshops and competitions.</p>
+      </div>
+      <img src="assets/team.jpg" alt="About thirty WiCS members in matching black T-shirts, smiling in a lecture hall" width="1298" height="685" loading="lazy">
+    </div>
+    <dl class="wrap facts">
+      <div><dt>When</dt><dd class="date-big">Dates to be announced</dd><dd class="note count">The 2026 edition ran on 21 and 22 March.</dd></div>
+      <div><dt>Where</dt><dd>Ashoka University, Sonipat</dd><dd class="note">Plot No. 2, Rajiv Gandhi Education City, Haryana 131029. <a href="https://www.google.com/maps/search/?api=1&amp;query=Ashoka+University+Sonipat">Open in Maps</a></dd></div>
+      <div><dt>Registration</dt><dd>Not open yet</dd><dd class="note">It will be announced on <a href="https://www.instagram.com/wics.ashoka/">Instagram</a>.</dd></div>
+    </dl>
+  </section>
+
+  <section class="pink from-navy">
+    <svg class="swell flip" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
+    <div class="wrap" id="speakers">
+      <h2>Past speakers</h2>
+      <p class="lead">These twelve spoke at WiCSCon 2025. The 2027 line-up is still to be announced.</p>
+      <ul class="speakers">
+        <li>
+          <span class="face"><img src="assets/speakers/vrinda.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Vrinda Kapoor</h3>
+          <p>CEO, 3rdiTech</p>
+          <p class="talk">Deep tech AI for Indian enterprises</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/sumita.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Sumita Arora</h3>
+          <p>Author of computer science textbooks</p>
+          <p class="talk">Making computer science education accessible to high school students</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/anna.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Anna Roy</h3>
+          <p>Director, Data Management and Analysis, NITI Aayog</p>
+          <p class="talk">Keynote</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/apar.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Apar Gupta</h3>
+          <p>Co-founder, Internet Freedom Foundation</p>
+          <p class="talk">The AI dilemma: who governs the machines governing us?</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/amrita.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Amrita Choudhury</h3>
+          <p>Director, CCAOI</p>
+          <p class="talk">The AI dilemma: who governs the machines governing us?</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/nidhi.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Nidhi Singh</h3>
+          <p>Research analyst, Carnegie Endowment for International Peace</p>
+          <p class="talk">The AI dilemma: who governs the machines governing us?</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/aashna.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Aashna Jha</h3>
+          <p>Product manager, Microsoft, and co-founder, Girls Grow</p>
+          <p class="talk">Climbing the ladder vs building your own</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/divya.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Dr. Divya Rajput</h3>
+          <p>CEO, JSS Science &amp; Tech Entrepreneurs Park</p>
+          <p class="talk">Climbing the ladder vs building your own</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/romita.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Romita Ghosh</h3>
+          <p>CEO, iHeal Health Tech</p>
+          <p class="talk">Climbing the ladder vs building your own</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/bhavya.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Bhavya Bansal</h3>
+          <p>Product manager, Google</p>
+          <p class="talk">Workshop: product teardown and management</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/nivedita.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Nivedita Ganesh</h3>
+          <p>Author, with experience at Mastercard and Citi</p>
+          <p class="talk">Workshop: the art of strategic trading</p>
+        </li>
+        <li>
+          <span class="face"><img src="assets/speakers/colin.jpg" alt="" width="360" height="360" loading="lazy"></span>
+          <h3>Colin Fernandez</h3>
+          <p>Vice President, Innovation, Axis Max Life Insurance</p>
+          <p class="talk">The journey of ML and generative AI</p>
+        </li>
+      </ul>
+      <p class="also"><b>On stage in 2024:</b> Ritcha Ranjan (Microsoft), Ashish Shankar (Motilal Oswal Private Wealth), Jigyasa Kishore (Moglix), Nandini Singh (IBM), Azra Ismail (MakerGhat), Ruchira Sarin (DEOC Accessibility Services), Amar Jain (Mission Accessibility), Zain Samdani (ExoHeal), Kaviraj Singh (SaralWeb), Upinder Singh Bhalla (NCBS, TIFR), Ankhi Roy (IIT Indore) and Dhruv Aggarwal (Cornell University).</p>
+      <details class="day" id="schedule">
+        <summary>See how the day ran in 2025</summary>
+        <table>
+          <thead class="sr"><tr><th scope="col">Start</th><th scope="col">Session</th></tr></thead>
+          <tbody>
+          <tr><td>9:00 am</td><td>Registration</td></tr>
+          <tr><td>10:00 am</td><td>Opening ceremony<span>Somak Raychaudhury, Pramath Raj Sinha, Subhashis Banerjee, Debayan Gupta</span></td></tr>
+          <tr><td>10:30 am</td><td>Panel: The AI dilemma: who governs the machines governing us?<span>Apar Gupta, Nidhi Singh, Amrita Choudhury</span></td></tr>
+          <tr><td>12:10 pm</td><td>Workshop: Auction action and the art of strategic trading<span>Nivedita Ganesh</span></td></tr>
+          <tr><td>12:10 pm</td><td>Research talk: Revolutionizing Indian enterprises with deep tech AI<span>Vrinda Kapoor</span></td></tr>
+          <tr><td>1:20 pm</td><td>Networking lunch</td></tr>
+          <tr><td>2:30 pm</td><td>Keynote<span>Anna Roy</span></td></tr>
+          <tr><td>3:40 pm</td><td>Talk: Making computer science education accessible for high school students in India<span>Sumita Arora</span></td></tr>
+          <tr><td>3:40 pm</td><td>Talk: The journey of ML and generative AI<span>Colin Fernandez</span></td></tr>
+          <tr><td>4:45 pm</td><td>Workshop: Product teardown and management<span>Bhavya Bansal</span></td></tr>
+          <tr><td>4:45 pm</td><td>Research talk<span>Susmita Surkolay</span></td></tr>
+          <tr><td>5:45 pm</td><td>Snack break</td></tr>
+          <tr><td>6:00 pm</td><td>Fireside chat: Climbing the ladder vs building your own<span>Aashna Jha, Dr. Divya Rajput</span></td></tr>
+          <tr><td>7:00 pm</td><td>Closing ceremony</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </div>
+  </section>
+
+  <section class="crimson from-pink">
+    <svg class="swell" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
+    <div class="wrap" id="competitions">
+      <h2>Competitions</h2>
+      <p class="lead">Three from WiCSCon 2026, open to undergraduate, master’s and PhD students. The 2027 competitions are still to be announced.</p>
+      <ul class="games">
+        <li><h3>HackHerThon</h3><p>A hackathon on a real problem set by a partner organisation. The top ten entries from an online round present to judges on campus.</p><p class="who">Solo or in pairs, with at least one woman in every team</p></li>
+        <li><h3>Design Sprint</h3><p>A relay to design, build and pitch one website. After a shared planning window, teammates work without talking, apart from one six-minute break.</p><p class="who">Teams of three</p></li>
+        <li><h3>The AI Blueprint</h3><p>A live policy case on AI in education. An hour to analyse it, then the shortlisted teams present and take questions.</p><p class="who">Solo or in pairs</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="pink from-crimson last">
+    <svg class="swell flip" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
+    <div class="wrap sponsors" id="sponsors">
+      <div>
+        <h2>Sponsors</h2>
+        <p class="lead">WiCSCon runs with the support of its sponsors. To back the 2027 edition, write to the team.</p>
+        <a class="pill red" href="mailto:wics@ashoka.edu.in?subject=Sponsoring%20WiCSCon%202027">Email the sponsorship team</a>
+      </div>
+      <figure>
+        <figcaption>Past sponsors</figcaption>
+        <ul>
+          <li><img src="assets/sponsors/meta.png" alt="Meta" loading="lazy"></li>
+          <li><img src="assets/sponsors/axis-max-life.svg" alt="Axis Max Life Insurance" loading="lazy"></li>
+        </ul>
+      </figure>
+    </div>
+    <div class="wrap" id="team">
+      <h2>The team behind 2026</h2>
+      <dl class="team">
+        <div><dt>Co-presidents</dt><dd>Anam Ahamed<br>Ananya Agarwal</dd></div>
+        <div><dt>Vice president</dt><dd>Mihika Grover</dd></div>
+        <div><dt>Events</dt><dd>Mahima Mayuresh<br>Sreejit Dey</dd></div>
+        <div><dt>Logistics</dt><dd>Prithviraj Hada<br>Yididiya Megenta</dd></div>
+        <div><dt>Outreach</dt><dd>Asmi Chaudhary<br>Bhavyaa Karanwal</dd></div>
+        <div><dt>Marketing</dt><dd>Sayana Saini</dd></div>
+        <div><dt>Design</dt><dd>Tarun Shetty<br>Devansh Srivastava</dd></div>
+        <div><dt>Competitions</dt><dd>Preksha Alva<br>Ritisha Kapur</dd></div>
+        <div><dt>Website</dt><dd>Anurag Dey</dd></div>
+      </dl>
+    </div>
+    <div class="wrap faqs" id="faqs">
+      <h2>FAQs</h2>
+      <div>
+        <details><summary>Who can attend?</summary><p>Everyone, regardless of gender, who wants to support and promote diversity in technology.</p></details>
+        <details><summary>How do I register?</summary><p>Registration for 2027 has not opened yet. Follow <a href="https://www.instagram.com/wics.ashoka/">@wics.ashoka</a> on Instagram for the announcement.</p></details>
+        <details><summary>Who can enter the competitions?</summary><p>In 2026 they were open to undergraduate, master’s and PhD students, and entrants also had to register for the conference. The rules for 2027 are still to be announced.</p></details>
+        <details><summary>Can my company sponsor WiCSCon?</summary><p>Yes, there are several sponsorship packages. Write to <a href="mailto:wics@ashoka.edu.in">wics@ashoka.edu.in</a> for details.</p></details>
+        <details><summary>Where is it held?</summary><p>At Ashoka University in Sonipat, Haryana.</p></details>
       </div>
     </div>
-    <footer class="wrap">
-      <p>Undergraduate pass-outs in computer engineering, information technology and computer applications, added up from the Ministry of Education’s <a href="https://aishe.gov.in/aishe-final-report/">All India Survey on Higher Education</a>, reports for 2011-12 to 2023-24. Each year is the one the academic year ended in. Some reports don’t list information technology on its own, so the three groups are always counted together.</p>
-      <p>The survey counts the institutions that respond. From 2021 they reported through a new online form, so part of that year’s drop may come from the change in method.</p>
-      <details>
-        <summary>See every year as a table</summary>
-        <div class="scroll"><table>
-          <thead><tr><th scope="col">Year</th><th scope="col">Women</th><th scope="col">All graduates</th><th scope="col">Share</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table></div>
-      </details>
-    </footer>
   </section>
 </main>
+<footer class="navy from-pink">
+  <svg class="swell" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
+  <div class="wrap foot">
+    <p><b>Women in Computing Society</b>Ashoka University, Sonipat, Haryana, India<br><a href="mailto:wics@ashoka.edu.in">wics@ashoka.edu.in</a></p>
+    <ul>
+      <li><a href="https://www.instagram.com/wics.ashoka/">Instagram</a></li>
+      <li><a href="https://www.linkedin.com/company/wics-ashoka-university">LinkedIn</a></li>
+      <li><a href="https://x.com/wics_ashoka">X</a></li>
+    </ul>
+    <ul>
+      <li><a href="https://wics-con2026.vercel.app/wicscon_2024.pdf">2024 brochure (PDF)</a></li>
+      <li><a href="https://wics-con2026.vercel.app/wicscon_2025.pdf">2025 brochure (PDF)</a></li>
+      <li><a href="https://wics-con2026.vercel.app/COMPETITIONS_WICSCON%203.0.pdf">2026 competitions (PDF)</a></li>
+    </ul>
+  </div>
+</footer>
 <script src="ocean.js"></script>
 <script src="bubbles.js"></script>
 <script src="main.js"></script>
