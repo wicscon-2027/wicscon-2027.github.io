@@ -188,9 +188,10 @@ td span { display: block; color: var(--accent); }
 .sponsors ul { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
 .sponsors li { display: grid; place-items: center; aspect-ratio: 5 / 3; padding: 12%; border-radius: 24px; background: #fff; }
 .sponsors img { display: block; width: 100%; max-height: 100%; object-fit: contain; }
-.team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5em), 1fr)); gap: 1.8em 2em; margin-top: 1.8em; }
-.team dt { color: var(--accent); }
+.team { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2em; margin-top: 1.8em; }
+.team dt { margin-bottom: .3em; line-height: 1.25; color: var(--accent); }
 .team dd { font-weight: 700; }
+.team span { font-weight: 400; }
 .faqs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(32px, 5vw, 96px); align-items: start; }
 .faqs details { border-top: 1px solid color-mix(in srgb, var(--ink) 26%, transparent); }
 .faqs details:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent); }
@@ -231,12 +232,13 @@ td span { display: block; color: var(--accent); }
 @media (max-width: 900px) {
   .about, .sponsors, .faqs, .facts { grid-template-columns: minmax(0, 1fr); }
   .speakers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .games li { grid-template-columns: minmax(0, 1fr); row-gap: .6em; }
   .games .who { margin-top: 0; }
   .foot { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 560px) { .now { flex-direction: column; gap: .12em; } .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); } :root { --bar: 60px; } }
-@media (max-width: 359px) { .mark { font-size: 20px; } .menu { padding-inline: 14px; } .intro { bottom: 12px; font-size: 16px; } .acts { gap: 0 18px; margin-top: 8px; } .intro .pill { padding-inline: 16px; } }
+@media (max-width: 560px) { .now { flex-direction: column; gap: .12em; } .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team { column-gap: 16px; } .team dd { font-size: 16px; } :root { --bar: 60px; } }
+@media (max-width: 359px) { .mark { font-size: 20px; } .menu { padding-inline: 14px; } .intro { bottom: 12px; font-size: 16px; } .acts { gap: 0 18px; margin-top: 8px; } .intro .pill { padding-inline: 16px; } .team { grid-template-columns: minmax(0, 1fr); } }
 @media (max-height: 700px) and (min-width: 721px) {
   .intro { bottom: 18px; font-size: 16px; max-width: 34em; }
   .acts { margin-top: 8px; }
