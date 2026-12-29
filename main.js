@@ -46,6 +46,7 @@
   const front = $('.front'), back = $('.back'), buoy = $('.buoy');
   const ticks = $('.ticks'), intro = $('.intro'), read = $('.read');
   const yearEl = $('.year'), whenEl = $('.when'), captions = $('.steps'), steps = [...captions.children];
+  const emblems = $('.emblems');
   let W, H, tall, base, level, edge;
 
   ticks.innerHTML = EDITIONS.map(([y]) => `<line/><text>${y}</text>`).join('');
@@ -158,7 +159,7 @@
     deep.style.opacity = clamp(1 - s * 2.6);
     if (!under) bubbles.draw(t, calm.matches);
     read.style.visibility = under ? 'visible' : 'hidden';
-    captions.style.opacity = clamp((s - 1.5) / .15);   // wait for the water to clear the words
+    captions.style.opacity = emblems.style.opacity = clamp((s - 1.5) / .15);   // wait for the water to clear the words
     intro.style.opacity = clamp(1 - s * 2.6);
     intro.style.visibility = s > .4 ? 'hidden' : 'visible';
     if (!under) tides.style.transform = `translateY(${(Math.sin(t * .9) * .022).toFixed(4)}em) rotate(${(Math.sin(t * .9 + 1) * 1.1).toFixed(3)}deg)`;
@@ -178,6 +179,7 @@
       shownStep = step;
       [yearEl.textContent, whenEl.textContent] = EDITIONS[step];
       steps.forEach((p, i) => p.classList.toggle('on', i === step));
+      [...emblems.children].forEach((el, i) => el.classList.toggle('on', i === step));
       ticks.querySelectorAll('text').forEach((el, i) => el.classList.toggle('on', i === step));
     }
   };

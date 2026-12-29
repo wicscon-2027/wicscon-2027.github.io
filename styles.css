@@ -170,9 +170,9 @@ ul, dl, dd { margin: 0; padding: 0; list-style: none; }
     radial-gradient(circle at 50% 50%, transparent 60%, rgb(69 155 235 / .28) 68%, rgb(195 18 46 / .34) 71%);
   box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .75), inset -6px -9px 20px rgb(23 80 149 / .38), inset 7px 8px 18px rgb(255 255 255 / .5);
 }
-.also { max-width: 44em; margin-top: clamp(40px, 4vw, 72px); }
+.also { max-width: min(44em, 72%); margin-top: clamp(40px, 4vw, 72px); }
 summary { display: inline-flex; align-items: center; min-height: 48px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
-.day { margin-top: 16px; }
+.day { max-width: 72%; margin-top: 16px; }
 table { width: 100%; max-width: 46em; margin-top: 8px; border-collapse: collapse; }
 td { padding: 12px 0; vertical-align: top; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
 td:first-child { width: 6.2em; font-variant-numeric: tabular-nums lining-nums; white-space: nowrap; }
@@ -221,6 +221,46 @@ footer::after {
 }
 .social a:active { transform: scale(.94); }
 
+/* ---------- the artwork: sea life drawn in circuit lines, one colour each, taken from the section it is in ---------- */
+.art { display: block; background: currentColor; -webkit-mask: var(--art) center / contain no-repeat; mask: var(--art) center / contain no-repeat; pointer-events: none; }
+.shoal   { --art: url(assets/art/shoal.svg);   aspect-ratio: 76 / 30; }
+.whale   { --art: url(assets/art/whale.svg);   aspect-ratio: 90 / 44; }
+.octopus { --art: url(assets/art/octopus.svg); aspect-ratio: 60 / 64; }
+.jelly   { --art: url(assets/art/jelly.svg);   aspect-ratio: 52 / 68; }
+.turtle  { --art: url(assets/art/turtle.svg);  aspect-ratio: 570 / 352; }
+.bottle  { --art: url(assets/art/bottle.svg);  aspect-ratio: 42 / 34; }
+.e2024 { --art: url(assets/art/e2024.svg); }
+.e2025 { --art: url(assets/art/e2025.svg); }
+.e2026 { --art: url(assets/art/e2026.svg); }
+.e2027 { --art: url(assets/art/e2027.svg); }
+
+.emblems { position: absolute; top: 1.5vh; right: calc(100% + 5vw); width: min(30vw, 40vh); aspect-ratio: 1; }
+.emblems .art { position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease-out; }
+.emblems .on { opacity: .9; }
+
+#speakers, #competitions, #team, .paper { position: relative; }
+#speakers > .art, #competitions > .art, #team > .art, .paper > .art { position: absolute; right: var(--gutter); }
+.passing { position: relative; height: 15vw; margin-top: -2vw; color: #9fcaf3; }
+.passing .art { position: absolute; }
+.passing .whale { z-index: 1; left: 13vw; bottom: -5vw; width: 43vw; opacity: .66; }
+#speakers .lead { max-width: min(32em, 58%); }
+#speakers .shoal { top: clamp(24px, 3vw, 60px); width: 33vw; opacity: .72; }
+#speakers .jelly { z-index: 1; bottom: -7vw; width: 21vw; color: var(--title); opacity: .8; }
+#competitions .octopus { top: 0; right: calc(var(--gutter) + 5vw); width: 22vw; color: #f3bcc6; opacity: .85; }
+#competitions .games { margin-top: clamp(32px, 10vw, 200px); }
+#team .turtle { top: clamp(20px, 2vw, 40px); width: 24vw; opacity: .78; }
+.faqs .bottle { width: min(100%, 25vw); margin-top: 2vw; color: var(--accent); opacity: .85; }
+.paper .jelly { top: clamp(60px, 9vw, 160px); width: 25vw; color: var(--title); opacity: .6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .whale, .octopus, .jelly, .turtle, .bottle, .shoal { animation: drift 9s cubic-bezier(.45, 0, .55, 1) infinite alternate; }
+  .shoal, .turtle { animation-name: swim; animation-duration: 12s; }
+  .bottle { animation-name: rock; animation-duration: 5s; }
+}
+@keyframes drift { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+@keyframes swim { from { transform: translate(10px, 3px); } to { transform: translate(-14px, -5px); } }
+@keyframes rock { from { transform: rotate(-2deg); } to { transform: rotate(2.5deg) translateY(4px); } }
+
 /* ---------- the privacy and terms pages ---------- */
 .legal .bar { position: sticky; background: var(--sky); }
 .legal .back { padding-block: 12px; }
@@ -252,6 +292,7 @@ footer::after {
   .read { left: var(--gutter); top: calc(var(--bar) + 1vh); }
   .now { font-size: min(24vw, 13vh); }
   .intro { right: var(--gutter); bottom: 28px; }
+  .emblems { top: 0; right: 0; width: min(24vw, 12vh); }
 }
 @media (max-width: 900px) {
   .about, .sponsors, .faqs, .facts { grid-template-columns: minmax(0, 1fr); }
@@ -260,6 +301,15 @@ footer::after {
   .games li { grid-template-columns: minmax(0, 1fr); row-gap: .6em; }
   .games .who { margin-top: 0; }
   .foot { grid-template-columns: minmax(0, 1fr); padding-bottom: 210px; }
+  .also, .day, #speakers .lead { max-width: none; }
+  .passing { height: 34vw; }
+  .passing .whale { left: 6vw; bottom: 0; width: 72vw; }
+  #speakers .shoal, #team .turtle, #competitions .octopus { position: static; width: min(64vw, 340px); margin: 0 0 20px auto; }
+  #competitions .octopus { width: min(46vw, 260px); }
+  #competitions .games { margin-top: clamp(32px, 4vw, 64px); }
+  #speakers .jelly { position: static; width: min(46vw, 240px); margin: 24px 0 -4vw auto; }
+  .faqs .bottle { width: min(56vw, 280px); margin: 12px 0 12px auto; }
+  .paper .jelly { display: none; }
 }
 @media (max-width: 560px) { .now { flex-direction: column; gap: .12em; } .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team { column-gap: 16px; } .team dd { font-size: 16px; } .heads { grid-template-columns: minmax(0, 1fr); row-gap: 1.2em; } .heads dd { font-size: 24px; } :root { --bar: 60px; } }
 @media (max-width: 359px) { .mark { font-size: 20px; } .menu { padding-inline: 14px; } .intro { bottom: 12px; font-size: 16px; } .acts { gap: 0 18px; margin-top: 8px; } .intro .pill { padding-inline: 16px; } .team { grid-template-columns: minmax(0, 1fr); } }
@@ -273,9 +323,10 @@ footer::after {
   .read { top: calc(var(--bar) + 3px); }
   .now { font-size: 11vh; }
   .steps { margin-top: 4px; font-size: 14px; line-height: 1.35; max-width: 34em; }
+  .emblems { top: 0; width: min(30vw, 34vh); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bar, .pill, .theme, .social a, .steps p { transition: none; }
+  .bar, .pill, .theme, .social a, .steps p, .emblems .art { transition: none; }
 }
 /* the whole page fades between light and dark */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
