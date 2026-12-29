@@ -53,7 +53,7 @@ h1 {
 .trail { fill: none; stroke: var(--blue-wics); stroke-width: 4; stroke-linejoin: round; }
 .buoy  { fill: var(--bubble); stroke: var(--pink-wics); stroke-width: 3; }
 .half line { stroke: var(--blue-wics); stroke-width: 1.5; }
-.half text { fill: var(--blue-wics); font-size: 17px; }
+.half text { fill: var(--blue-wics); font-size: 17px; text-anchor: end; }
 .ticks text { fill: var(--pink-wics); font-size: 17px; }
 .ticks line { stroke: var(--pink-wics); stroke-opacity: .4; }
 
@@ -69,8 +69,8 @@ h1 {
 .start:active { transform: scale(.97); }
 @media (hover: hover) and (pointer: fine) { .start:hover { background-color: #fff; } }
 
-.read { position: absolute; z-index: 2; left: 52%; right: var(--gutter); top: 20%; visibility: hidden; }
-.now { display: flex; align-items: baseline; gap: .22em; font-size: min(8vw, 15vh); line-height: 1; font-weight: 700; color: var(--red-wics); }
+.read { position: absolute; z-index: 2; left: 52%; right: var(--gutter); top: 5%; visibility: hidden; }
+.now { display: flex; align-items: baseline; gap: .22em; font-size: min(8vw, 13vh); line-height: 1; font-weight: 700; color: var(--red-wics); }
 .now .share { order: -1; min-width: 2.75em; font-variant-numeric: tabular-nums lining-nums; }
 .now .year { font-size: .36em; font-weight: 400; color: var(--blue-wics); font-variant-numeric: tabular-nums lining-nums; }
 .steps { display: grid; margin-top: .7em; max-width: 27em; }
@@ -84,7 +84,7 @@ h1 {
 .wrap { padding-inline: var(--gutter); }
 h2 { max-width: 19em; padding-top: clamp(40px, 6vw, 110px); font-size: clamp(32px, 4.3vw, 76px); line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
 .key { margin-top: 1.2em; }
-.classes { display: grid; grid-template-columns: minmax(0, 32fr) minmax(0, 59fr); gap: clamp(32px, 7vw, 130px); align-items: end; margin-top: clamp(40px, 5vw, 88px); max-width: min(1500px, max(125vh, 640px)); }
+.classes { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 55fr); gap: clamp(32px, 7vw, 130px); align-items: end; margin-top: clamp(40px, 5vw, 88px); max-width: min(1500px, max(125vh, 640px)); }
 .classes svg { display: block; width: 100%; height: auto; overflow: visible; }
 .classes .w { fill: var(--pink-wics); }
 .classes .m { fill: var(--bubble); fill-opacity: .2; stroke: var(--bubble-line); stroke-width: .09; }
@@ -92,8 +92,9 @@ figcaption { margin-top: 1.4em; }
 figcaption b { display: block; font-size: clamp(32px, 3.4vw, 60px); line-height: 1.1; }
 footer { padding-block: clamp(72px, 9vw, 150px) 56px; font-size: 17px; }
 footer > p { max-width: 42em; }
+footer > p + p { margin-top: .8em; }
 summary { display: inline-flex; align-items: center; min-height: 48px; margin-top: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.scroll { max-height: 440px; overflow: auto; max-width: 42em; margin-top: 8px; }
+.scroll { overflow-x: auto; max-width: 42em; margin-top: 8px; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
 th, td { padding: 8px 12px 8px 0; text-align: right; border-bottom: 1px solid rgb(245 230 233 / .22); }
 th:first-child, td:first-child { text-align: left; }
@@ -109,7 +110,7 @@ thead th { position: sticky; top: 0; background: var(--blue-wics); }
 }
 @media (max-width: 720px) {
   .classes { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-  .classes figure:first-child svg { width: 54.2%; }
+  .classes figure:first-child svg { width: 84%; }
 }
 @media (max-height: 700px) and (min-width: 721px) {
   .intro { bottom: 20px; font-size: 16px; }
