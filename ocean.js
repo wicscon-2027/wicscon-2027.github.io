@@ -7,7 +7,7 @@ window.makeOcean = (canvas, columns) => {
   const shared = `
     precision highp float;
     uniform vec2 size;      // stage in px
-    uniform float time, layer, churn, flatten;
+    uniform float time, layer, churn, flatten, night;
     varying float X, D, crest;
   `;
   const vert = shared + `
@@ -53,11 +53,13 @@ window.makeOcean = (canvas, columns) => {
       if (alpha <= 0.) discard;
 
       // Far water is pale and hazy, near water is deep blue; every swell sinks to navy
-      vec3 haze = mix(NAVY, PINK, .66);
-      vec3 body = layer < .5 ? mix(haze, PINK, .38) : layer < 1.5 ? mix(haze, SKY, .36) : layer < 2.5 ? mix(SKY, haze, .14) : SEA;
+      // By night the haze is dark blue instead, and the light on the water is moonlight
+      vec3 dusk = vec3(.027, .027, .11), haze = mix(mix(NAVY, PINK, .66), mix(dusk, SEA, .62), night);
+      vec3 air = mix(PINK, dusk, night), glow = mix(PINK, vec3(.62, .8, .97), night), bright = mix(SKY, vec3(.11, .42, .72), night);
+      vec3 body = layer < .5 ? mix(haze, air, .38) : layer < 1.5 ? mix(haze, bright, .36) : layer < 2.5 ? mix(bright, haze, .14) : mix(SEA, mix(SEA, NAVY, .35), night);
       vec3 deep = layer < 2.5 ? mix(body, mix(SEA, NAVY, .3), .7) : mix(SEA, NAVY, .62);
       float peak = clamp(crest * .75 + .42, 0., 1.);
-      vec3 lit = mix(body, PINK, layer < 2.5 ? .5 : .34);
+      vec3 lit = mix(body, glow, (layer < 2.5 ? .5 : .34) * (1. - .45 * night));
       // Light comes through the thin top of a wave and dies out below it, in broad soft patches
       float patches = fbm(vec2(drift * 3.2, D * 10. - time * .06));
       vec3 c = mix(body, lit, (.2 + .8 * peak) * (1. - smoothstep(0., .03 + .07 * peak, d)));
@@ -66,7 +68,7 @@ window.makeOcean = (canvas, columns) => {
       // Sunlight catching short ripples on the face of the swell
       float ripple = noise(vec2(drift * 24., D * 150. - crest * 7. + time * .55));
       float where = smoothstep(.42, .74, noise(vec2(drift * 3.6 + 9., D * 13. + time * .16)));
-      c = mix(c, mix(PINK, body, .15), smoothstep(.66, .86, ripple) * where * exp(-max(d, 0.) * 9.) * .4);
+      c = mix(c, mix(glow, body, .15), smoothstep(.66, .86, ripple) * where * exp(-max(d, 0.) * 9.) * .4);
 
       // Foam: a solid lip at the crest that breaks into lace behind it
       float band = .007 + .034 * peak * peak + .04 * churn, q = max(d, 0.) / band;
@@ -92,7 +94,7 @@ window.makeOcean = (canvas, columns) => {
   gl.useProgram(prog);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
-  const u = Object.fromEntries(['size', 'time', 'layer', 'churn', 'flatten', 'cover'].map(n => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['size', 'time', 'layer', 'churn', 'flatten', 'night', 'cover'].map(n => [n, gl.getUniformLocation(prog, n)]));
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   const at = gl.getAttribLocation(prog, 'at'), restAt = gl.getAttribLocation(prog, 'rest');
   gl.enableVertexAttribArray(at); gl.enableVertexAttribArray(restAt);
@@ -110,10 +112,10 @@ window.makeOcean = (canvas, columns) => {
       for (let i = 0; i <= columns; i++) data.set([i / columns, 1, rest[i], i / columns, 0, rest[i]], i * 6);
       gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
     },
-    draw(t, scrolled, opening, churn, flatten) {
+    draw(t, scrolled, opening, churn, flatten, night) {
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform1f(u.time, t); gl.uniform2f(u.cover, scrolled, opening);
-      gl.uniform1f(u.churn, churn); gl.uniform1f(u.flatten, flatten);
+      gl.uniform1f(u.churn, churn); gl.uniform1f(u.flatten, flatten); gl.uniform1f(u.night, night);
       for (let i = 0; i < 4; i++) { gl.uniform1f(u.layer, i); gl.drawArrays(gl.TRIANGLE_STRIP, 0, (columns + 1) * 2); }
     }
   };

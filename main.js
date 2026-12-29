@@ -101,7 +101,7 @@
     return 1 - (1 - Math.pow(1 - k, 2.2)) * ease(clamp(k * 3));
   };
 
-  let shownStep;
+  let shownStep, night = 0;
   const draw = now => {
     const s = follow(now);
     const t = calm.matches ? 0 : now / 1000;
@@ -124,7 +124,7 @@
       const rush = clamp(Math.abs(tide - tideWas) / dt * 1400);     // faster water makes more foam
       churn += (rush - churn) * (1 - Math.exp(-dt / 320));
       tideWas = tide; before = now;
-      ocean.draw(t, s / FULL, opening, calm.matches ? 0 : churn, turn);
+      ocean.draw(t, s / FULL, opening, calm.matches ? 0 : churn, turn, night);
     }
 
     if (!sea) for (let i = 0; i <= N; i++) {
@@ -219,6 +219,26 @@
   menu.addEventListener('click', () => open(menu.getAttribute('aria-expanded') !== 'true'));
   $('nav').addEventListener('click', e => { if (e.target.closest('a')) open(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); menu.focus(); } });
+
+  /* ---------- light and dark. The page opens light; the reader's choice is remembered ---------- */
+  const root = document.documentElement, theme = $('.theme');
+  const dress = () => {
+    const dark = root.dataset.theme === 'dark';
+    night = dark ? 1 : 0;
+    theme.setAttribute('aria-pressed', dark);
+    $('meta[name="theme-color"]').content = dark ? '#07071c' : '#f5e6e9';
+  };
+  dress();
+  theme.addEventListener('click', () => {
+    const swap = () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.theme = root.dataset.theme; } catch {}
+      dress();
+      if (onScreen) draw(performance.now());
+    };
+    if (calm.matches || !document.startViewTransition) return swap();
+    document.startViewTransition(swap).ready.catch(() => {});   // skipped when pressed twice quickly
+  });
 
   /* ---------- the date, once there is one ---------- */
   if (START) {
