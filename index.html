@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tides of tech</title>
+<meta name="claude:search" content="A scroll story about women's share of US computer science degrees from 1965 to 2022. The reader scrolls and a crimson wave rises over the headline, then settles into an area chart that plays through the years. Pink, crimson and navy, with Bodoni lettering and blue bubbles. Also: data story, scrollytelling, women in tech statistics.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Women's share of US computer science degrees, 1965 to 2022, drawn as one wave.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;700&family=Story+Script&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <section class="story" id="story" aria-label="Women's share of US computer science degrees, 1965 to 2022">
+    <div class="stage">
+      <div class="bubbles" aria-hidden="true"></div>
+
+      <h1>How are the <br class="narrow"><span class="tides">tides</span> <br class="wide">of tech <br class="narrow">changing?</h1>
+
+      <div class="read">
+        <p class="now" aria-hidden="true"><span class="year">1965</span><span class="share">4.6%</span></p>
+        <div class="steps">
+          <p class="on">In 1965, four women in the whole country finished a computer science degree. The class was 87 people.</p>
+          <p>Then the tide came in. By 1984 women were more than a third of the class, the highest share on record.</p>
+          <p>It went back out for a generation. By 2011 the share was lower than it had been in 1975.</p>
+          <p>Since 2013 it has been rising again, a little every year.</p>
+        </div>
+      </div>
+
+      <svg class="sea" aria-hidden="true">
+        <g class="half"><line/><text>Half of all graduates</text></g>
+        <path class="back"/>
+        <path class="front"/>
+        <g class="ticks"></g>
+        <path class="trail"/>
+        <circle class="buoy" r="11"/>
+      </svg>
+
+      <div class="intro">
+        <p>Follow women’s share of US computer science degrees from 1965 to 2022.</p>
+        <a href="#story" class="start">Start in 1965
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 3v13M4.5 10.5 10 16l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <svg class="swell" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
+    <div class="wrap">
+      <h2>Twice as many women graduated in 2022 as in 1984, in a class more than three times the size.</h2>
+      <p class="key">Each bubble is 1,000 graduates. The solid ones are women.</p>
+      <div class="classes">
+        <figure>
+          <svg id="c1984" role="img" aria-label="32 bubbles, 12 of them solid"></svg>
+          <figcaption><b>1984</b>12,023 women in a class of 32,439</figcaption>
+        </figure>
+        <figure>
+          <svg id="c2022" role="img" aria-label="109 bubbles, 25 of them solid"></svg>
+          <figcaption><b>2022</b>24,542 women in a class of 108,503</figcaption>
+        </figure>
+      </div>
+    </div>
+    <footer class="wrap">
+      <p>Bachelor’s degrees in computer and information sciences, 50 states and DC. Each year is the one the academic year ended in. Source: <a href="https://nces.ed.gov/programs/digest/d23/tables/dt23_325.35.asp">National Center for Education Statistics, table 325.35</a>.</p>
+      <details>
+        <summary>See every year as a table</summary>
+        <div class="scroll"><table>
+          <thead><tr><th scope="col">Year</th><th scope="col">Women</th><th scope="col">All graduates</th><th scope="col">Share</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </details>
+    </footer>
+  </section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
