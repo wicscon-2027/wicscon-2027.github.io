@@ -203,7 +203,14 @@ td span { display: block; color: var(--accent); }
 .faqs summary::after { content: "+"; font-weight: 400; font-size: 1.4em; line-height: 1; }
 .faqs [open] summary::after { content: "\2212"; }
 .faqs details p { max-width: 34em; padding-bottom: 22px; }
-.foot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 72px); padding-block: clamp(32px, 4vw, 64px) 56px; font-size: 17px; }
+.foot { position: relative; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 72px); padding-block: clamp(32px, 4vw, 64px) 56px; font-size: 17px; }
+/* the seabed: circuit coral, kelp and bubbles, faint enough to read over */
+footer { position: relative; }
+footer::after {
+  content: ""; position: absolute; inset: auto 0 0; height: max(230px, 23.9vw); pointer-events: none;
+  background: url(assets/footer-art.svg) right bottom / cover no-repeat;
+}
+.foot { z-index: 1; min-height: max(400px, 36.5vw); align-content: start; }
 .foot b { display: block; font-size: 24px; margin-bottom: .3em; }
 .foot a { display: inline-block; padding-block: 6px; }
 .social { display: flex; gap: 12px; margin-top: 18px; }
@@ -238,7 +245,7 @@ td span { display: block; color: var(--accent); }
   .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .games li { grid-template-columns: minmax(0, 1fr); row-gap: .6em; }
   .games .who { margin-top: 0; }
-  .foot { grid-template-columns: minmax(0, 1fr); }
+  .foot { grid-template-columns: minmax(0, 1fr); padding-bottom: 210px; }
 }
 @media (max-width: 560px) { .now { flex-direction: column; gap: .12em; } .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team { column-gap: 16px; } .team dd { font-size: 16px; } .heads { grid-template-columns: minmax(0, 1fr); row-gap: 1.2em; } .heads dd { font-size: 24px; } :root { --bar: 60px; } }
 @media (max-width: 359px) { .mark { font-size: 20px; } .menu { padding-inline: 14px; } .intro { bottom: 12px; font-size: 16px; } .acts { gap: 0 18px; margin-top: 8px; } .intro .pill { padding-inline: 16px; } .team { grid-template-columns: minmax(0, 1fr); } }
