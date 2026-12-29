@@ -192,6 +192,9 @@ td span { display: block; color: var(--accent); }
 .team dt { margin-bottom: .3em; line-height: 1.25; color: var(--accent); }
 .team dd { font-weight: 700; }
 .team span { font-weight: 400; }
+.heads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.heads dd { font-size: clamp(26px, 2.3vw, 42px); line-height: 1.2; }
+.heads + .team { margin-top: 2.8em; }
 .faqs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(32px, 5vw, 96px); align-items: start; }
 .faqs details { border-top: 1px solid color-mix(in srgb, var(--ink) 26%, transparent); }
 .faqs details:last-child { border-bottom: 1px solid color-mix(in srgb, var(--ink) 26%, transparent); }
@@ -237,7 +240,7 @@ td span { display: block; color: var(--accent); }
   .games .who { margin-top: 0; }
   .foot { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 560px) { .now { flex-direction: column; gap: .12em; } .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team { column-gap: 16px; } .team dd { font-size: 16px; } :root { --bar: 60px; } }
+@media (max-width: 560px) { .now { flex-direction: column; gap: .12em; } .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); } .team { column-gap: 16px; } .team dd { font-size: 16px; } .heads { grid-template-columns: minmax(0, 1fr); row-gap: 1.2em; } .heads dd { font-size: 24px; } :root { --bar: 60px; } }
 @media (max-width: 359px) { .mark { font-size: 20px; } .menu { padding-inline: 14px; } .intro { bottom: 12px; font-size: 16px; } .acts { gap: 0 18px; margin-top: 8px; } .intro .pill { padding-inline: 16px; } .team { grid-template-columns: minmax(0, 1fr); } }
 @media (max-height: 700px) and (min-width: 721px) {
   .intro { bottom: 18px; font-size: 16px; max-width: 34em; }
