@@ -137,7 +137,7 @@ nav a:not(.pill) { padding-block: 12px; }
 .from-crimson { --above: var(--red-wicscon); }
 .from-navy    { --above: var(--deep); }
 .from-pink    { --above: var(--sky); }
-.swell { display: block; width: 100%; height: clamp(70px, 11vw, 220px); margin-block: -1px; background: var(--above); }
+.swell { display: block; width: 100%; height: clamp(70px, 11vw, 220px); margin-block: -1px; background: linear-gradient(var(--above) calc(100% - 1.5px), var(--ground) 0); }
 .swell path { fill: var(--ground); }
 .flip { transform: scaleX(-1); }
 .wrap { padding-inline: var(--gutter); }
@@ -236,7 +236,7 @@ td span { display: block; color: var(--accent); }
   .foot { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) { .now { flex-direction: column; gap: .12em; } .speakers { grid-template-columns: repeat(2, minmax(0, 1fr)); } :root { --bar: 60px; } }
-@media (max-width: 359px) { .mark { font-size: 20px; } .menu { padding-inline: 14px; } }
+@media (max-width: 359px) { .mark { font-size: 20px; } .menu { padding-inline: 14px; } .intro { bottom: 12px; font-size: 16px; } .acts { gap: 0 18px; margin-top: 8px; } .intro .pill { padding-inline: 16px; } }
 @media (max-height: 700px) and (min-width: 721px) {
   .intro { bottom: 18px; font-size: 16px; max-width: 34em; }
   .acts { margin-top: 8px; }
