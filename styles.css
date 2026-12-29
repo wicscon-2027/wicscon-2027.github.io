@@ -98,6 +98,7 @@ nav a:not(.pill) { padding-block: 12px; }
 @media (hover: hover) and (pointer: fine) {
   .intro .pill:hover { background-color: #fff; }
   .bar .pill:hover { background-color: var(--water); }
+  .foot .social a:hover { background-color: var(--pink-wics); color: var(--blue-wics); }
   .pill.red:hover { background-color: var(--red-wicscon); }
 }
 .skip { position: fixed; z-index: 11; left: 12px; top: -80px; padding: 12px 18px; background: var(--blue-wics); color: var(--pink-wics); }
@@ -173,9 +174,15 @@ td span { display: block; color: var(--red-wicscon); }
 .faqs summary::after { content: "+"; font-weight: 400; font-size: 1.4em; line-height: 1; }
 .faqs [open] summary::after { content: "\2212"; }
 .faqs details p { max-width: 34em; padding-bottom: 22px; }
-.foot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 72px); padding-block: clamp(32px, 4vw, 64px) 56px; font-size: 17px; }
+.foot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px clamp(24px, 4vw, 72px); padding-block: clamp(32px, 4vw, 64px) 56px; font-size: 17px; }
 .foot b { display: block; font-size: 24px; margin-bottom: .3em; }
 .foot a { display: inline-block; padding-block: 6px; }
+.social { display: flex; gap: 12px; margin-top: 18px; }
+.foot .social a {
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1.5px solid rgb(245 230 233 / .55); border-radius: 50%;
+  transition: background-color .16s ease-out, color .16s ease-out, transform .16s ease-out;
+}
+.social a:active { transform: scale(.94); }
 
 @media (max-width: 1080px) {
   .menu {
@@ -209,5 +216,5 @@ td span { display: block; color: var(--red-wicscon); }
   .steps { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bar, .pill, .steps p { transition: none; }
+  .bar, .pill, .social a, .steps p { transition: none; }
 }
