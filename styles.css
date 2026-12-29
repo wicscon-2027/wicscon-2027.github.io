@@ -267,6 +267,12 @@ footer::after {
   .acts { margin-top: 8px; }
   .steps { font-size: 17px; }
 }
+/* a phone on its side */
+@media (max-height: 480px) and (min-width: 561px) {
+  .read { top: calc(var(--bar) + 3px); }
+  .now { font-size: 11vh; }
+  .steps { margin-top: 4px; font-size: 14px; line-height: 1.35; max-width: 34em; }
+}
 @media (prefers-reduced-motion: reduce) {
   .bar, .pill, .theme, .social a, .steps p { transition: none; }
 }
