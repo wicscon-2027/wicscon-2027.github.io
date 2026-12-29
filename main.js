@@ -220,25 +220,10 @@
   $('nav').addEventListener('click', e => { if (e.target.closest('a')) open(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); menu.focus(); } });
 
-  /* ---------- light and dark. The page opens light; the reader's choice is remembered ---------- */
-  const root = document.documentElement, theme = $('.theme');
-  const dress = () => {
-    const dark = root.dataset.theme === 'dark';
-    night = dark ? 1 : 0;
-    theme.setAttribute('aria-pressed', dark);
-    $('meta[name="theme-color"]').content = dark ? '#07071c' : '#f5e6e9';
-  };
-  dress();
-  theme.addEventListener('click', () => {
-    const swap = () => {
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.theme = root.dataset.theme; } catch {}
-      dress();
-      if (onScreen) draw(performance.now());
-    };
-    if (calm.matches || !document.startViewTransition) return swap();
-    document.startViewTransition(swap).ready.catch(() => {});   // skipped when pressed twice quickly
-  });
+  /* ---------- the sea follows light and dark mode (theme.js) ---------- */
+  const dusk = () => { night = document.documentElement.dataset.theme === 'dark' ? 1 : 0; };
+  dusk();
+  addEventListener('themechange', () => { dusk(); if (onScreen) draw(performance.now()); });
 
   /* ---------- the date, once there is one ---------- */
   if (START) {
