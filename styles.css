@@ -139,6 +139,7 @@ nav a:not(.pill) { padding-block: 12px; }
 .from-pink    { --above: var(--sky); }
 .swell { display: block; width: 100%; height: clamp(70px, 11vw, 220px); position: relative; top: -1px; background: linear-gradient(var(--above) calc(100% - 1.5px), var(--ground) 0); }
 .swell path { fill: var(--ground); }
+.swell .wash { fill-opacity: .34; }
 .flip { transform: scaleX(-1); }
 .wrap { padding-inline: var(--gutter); }
 .wrap[id] { scroll-margin-top: calc(var(--bar) - 14px); padding-block: clamp(40px, 5vw, 90px); }
