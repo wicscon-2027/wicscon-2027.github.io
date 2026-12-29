@@ -68,7 +68,7 @@
   };
   const stepAt = s => s < 2.35 ? 0 : s < 3.6 ? 1 : s < 5.1 ? 2 : 3;
 
-  const stage = $('.stage'), story = $('.story'), h1 = $('h1'), tides = $('.tides'), bubbles = $('.bubbles');
+  const stage = $('.stage'), story = $('.story'), h1 = $('h1'), tides = $('.tides'), airs = document.querySelectorAll('.bubbles');
   const front = $('.front'), back = $('.back'), trail = $('.trail'), buoy = $('.buoy');
   const half = $('.half'), ticks = $('.ticks'), intro = $('.intro'), read = $('.read');
   const yearEl = $('.year'), shareEl = $('.share'), steps = [...document.querySelectorAll('.steps p')];
@@ -77,19 +77,16 @@
   const TICKS = [1965, 1984, 2011, 2022];
   ticks.innerHTML = TICKS.map(y => `<line/><text>${y}</text>`).join('');
 
-  // The eight ellipses from the frame: [file, x%, y%, size em, sway px]
-  bubbles.innerHTML = [
-    [8, 2, 60, .16, -17], [3, 44, 8, .10, 11], [6, 88, 70, .18, 12], [4, 22, 38, .13, -12],
-    [7, 57, 58, .13, 13], [5, 99, 4, .10, 10], [1, -4, 10, .13, -9], [2, 76, 22, .17, -11]
-  ].map(([n, x, y, size, sway], i) =>
-    `<img src="assets/bubble-${n}.svg" alt="" style="left:${x}%;top:${y}%;width:${(size * 1.15).toFixed(3)}em;height:${(size * 1.15).toFixed(3)}em;--sway:${sway}px;--delay:${(-i * .875).toFixed(2)}s">`).join('');
+  const water = $('.water'), deep = $('.deep-bubbles');
+  let ocean = makeOcean(water, N);
+  const bubbles = makeBubbles($('.bubbles.behind'), $('.bubbles.infront'), deep);
 
   const layout = () => {
     W = stage.clientWidth; H = stage.clientHeight;
     tall = matchMedia('(max-width: 720px), (max-aspect-ratio: 4/5)').matches;
     scale = tall ? 1.1 : 1.64;                 // height of 100%, in stage heights
     // where the hero wave meets the left edge: always clear of the headline
-    base = Math.min(.7, Math.max(tall ? .47 : .57, (h1.offsetTop + h1.offsetHeight) / H + .075));
+    base = Math.min(.7, Math.max(tall ? .47 : .57, (h1.offsetTop + h1.offsetHeight) / H + (ocean ? .12 : .075)));
 
     const y50 = H * (1 - .5 * scale), g = parseFloat(getComputedStyle(h1).left);
     half.firstChild.setAttribute('x2', W);
@@ -109,8 +106,13 @@
 
     tides.style.transform = '';
     const r = tides.getBoundingClientRect(), s = stage.getBoundingClientRect();
-    Object.assign(bubbles.style, { left: r.left - s.left + 'px', top: r.top - s.top + 'px', width: r.width + 'px', height: r.height + 'px', fontSize: getComputedStyle(h1).fontSize });
-    bubbles.style.setProperty('--rise', H * (base + .12) - (r.top - s.top) + 'px');
+    const rest = heroCurve.map(v => base + v * (tall ? .75 : .9));
+    ocean?.resize(W, H, rest);
+    bubbles.layout({
+      W, H, em: parseFloat(getComputedStyle(h1).fontSize),
+      word: { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height },
+      waterAt: u => H * rest[Math.round(clamp(u) * N)]
+    });
   };
 
   // The page scrolls natively; the drawing glides after it, so wheel ticks don't show as jumps.
@@ -125,6 +127,15 @@
     return glide;
   };
 
+  // The page opens under water and the tide goes out. Skipped if the reader is already further down.
+  const OPENING = 3200;
+  let opened = null, tideWas = 0, churn = 0, before = 0;
+  const openingAt = (now, s) => {
+    if (opened === null) opened = calm.matches || s > .05 ? -OPENING : now;
+    const k = clamp((now - opened) / OPENING);
+    return 1 - (1 - Math.pow(1 - k, 2.2)) * ease(clamp(k * 3));
+  };
+
   let shownYear, shownStep;
   const draw = now => {
     const s = follow(now);
@@ -133,7 +144,21 @@
     const chop = calm.matches ? 0 : H * .009 * (1 - chart) * (1 + 1.2 * clamp(s * 2));
     const fronts = [], backs = [];
 
-    for (let i = 0; i <= N; i++) {
+    // WebGL draws the sea until it covers the screen; from there the flat SVG shape takes over as the chart
+    if (ocean?.lost) ocean = null;
+    const sea = ocean && s < FULL;
+    const turn = ease(clamp((s / FULL - .68) / .28));   // blue sea to crimson chart
+    water.style.visibility = sea ? 'visible' : 'hidden';
+    front.style.visibility = back.style.visibility = sea ? 'hidden' : 'visible';
+    if (sea) {
+      const opening = openingAt(now, s), tide = Math.max(s / FULL, opening), dt = Math.max(1, now - before);
+      const rush = clamp(Math.abs(tide - tideWas) / dt * 1400);     // faster water makes more foam
+      churn += (rush - churn) * (1 - Math.exp(-dt / 320));
+      tideWas = tide; before = now;
+      ocean.draw(t, s / FULL, opening, calm.matches ? 0 : churn, turn);
+    }
+
+    if (!sea) for (let i = 0; i <= N; i++) {
       const u = i / N;
       const swell = chop * (Math.sin(u * 7 - t * .9) + .6 * Math.sin(u * 13 + t * .6));
       const rest = H * (base + heroCurve[i] * (tall ? .75 : .9));
@@ -150,12 +175,20 @@
       backs.push(x + ' ' + (y - lift + chop * Math.sin(u * 9 + t * .7 + 2) * 1.2).toFixed(1));
     }
     const close = `L${W} ${H + 2}L0 ${H + 2}Z`;
-    front.setAttribute('d', 'M' + fronts.join('L') + close);
-    back.setAttribute('d', 'M' + backs.join('L') + close);
+    if (!sea) {
+      const fill = (red, blue) => turn < 1 ? `color-mix(in srgb, var(${red}) ${turn * 100}%, var(${blue}))` : '';
+      front.style.fill = fill('--red-wicscon', '--water');
+      back.style.fill = fill('--red-wics', '--bubble-line');
+      front.setAttribute('d', 'M' + fronts.join('L') + close);
+      back.setAttribute('d', 'M' + backs.join('L') + close);
+    }
 
     // Headline and chart swap while the water covers the screen
     const under = s >= FULL;
-    h1.style.visibility = bubbles.style.visibility = under ? 'hidden' : 'visible';
+    h1.style.visibility = under ? 'hidden' : 'visible';
+    airs.forEach(el => { el.style.visibility = h1.style.visibility; });
+    deep.style.opacity = clamp(1 - s * 2.6);
+    if (!under) bubbles.draw(t, calm.matches);
     read.style.visibility = half.style.visibility = under ? 'visible' : 'hidden';
     intro.style.opacity = clamp(1 - s * 2.6);
     intro.style.visibility = s > .4 ? 'hidden' : 'visible';

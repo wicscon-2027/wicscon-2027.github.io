@@ -4,9 +4,11 @@
   --red-wics: #c3122e;
   --blue-wics: #00004d;
   --pink-wics: #f5e6e9;
-  /* the bubble ellipses in the Figma frame */
+  /* from the bubble ellipses in the Figma frame */
   --bubble: #459beb;
   --bubble-line: #2ea0dd;
+  /* the opening sea: halfway between that blue and the navy. ocean.js uses the same value */
+  --water: #175095;
 
   --display: "Libre Bodoni", "Bodoni 72", Didot, Georgia, serif;
   --script: "Story Script", "Brush Script MT", cursive;
@@ -38,18 +40,12 @@ h1 {
 }
 .narrow { display: none; }
 
-.bubbles { position: absolute; z-index: 1; }
-.bubbles img {
-  position: absolute; opacity: 0;
-  animation: rise 7s linear infinite; animation-delay: var(--delay);
-}
-@keyframes rise {
-  0%   { opacity: 0;   transform: translate(0, var(--rise)) scale(.55); }
-  14%  { opacity: .94; }
-  45%  { transform: translate(var(--sway), calc(var(--rise) * .5)) scale(.9); }
-  78%  { opacity: .94; }
-  100% { opacity: 0;   transform: translate(calc(var(--sway) * -.4), calc(var(--rise) * -.12)) scale(1.22); }
-}
+.bubbles, .deep-bubbles { position: absolute; inset: 0; pointer-events: none; }
+.bubbles { z-index: 1; }
+.bubbles.infront { z-index: 2; }
+.deep-bubbles { z-index: 4; }
+.bubbles img, .deep-bubbles img { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.water { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .sea { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .back  { fill: var(--red-wics); }
@@ -67,7 +63,7 @@ h1 {
 }
 .start {
   display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 20px; padding: 0 22px;
-  background: var(--pink-wics); color: var(--red-wicscon); font-weight: 700; text-decoration: none; white-space: nowrap;
+  background: var(--pink-wics); color: var(--blue-wics); font-weight: 700; text-decoration: none; white-space: nowrap;
   border-radius: 24px; transition: background-color .16s ease-out, transform .16s ease-out;
 }
 .start:active { transform: scale(.97); }
@@ -115,7 +111,10 @@ thead th { position: sticky; top: 0; background: var(--blue-wics); }
   .classes { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .classes figure:first-child svg { width: 54.2%; }
 }
+@media (max-height: 700px) and (min-width: 721px) {
+  .intro { bottom: 20px; font-size: 16px; }
+  .start { margin-top: 10px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .bubbles img { animation: none; opacity: .94; }
   .start, .steps p { transition: none; }
 }
