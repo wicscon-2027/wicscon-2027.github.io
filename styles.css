@@ -137,7 +137,7 @@ nav a:not(.pill) { padding-block: 12px; }
 .from-crimson { --above: var(--red-wicscon); }
 .from-navy    { --above: var(--deep); }
 .from-pink    { --above: var(--sky); }
-.swell { display: block; width: 100%; height: clamp(70px, 11vw, 220px); margin-block: -1px; background: linear-gradient(var(--above) calc(100% - 1.5px), var(--ground) 0); }
+.swell { display: block; width: 100%; height: clamp(70px, 11vw, 220px); position: relative; top: -1px; background: linear-gradient(var(--above) calc(100% - 1.5px), var(--ground) 0); }
 .swell path { fill: var(--ground); }
 .flip { transform: scaleX(-1); }
 .wrap { padding-inline: var(--gutter); }
