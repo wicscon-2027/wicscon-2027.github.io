@@ -355,6 +355,7 @@ footer::after {
   color: inherit;
   font: inherit;
 }
+.res-mail input { max-width: 100%; }
 .res-mail .res-name { width: 11rem; }
 .res-mail .res-row { display: flex; align-items: center; gap: 0.5rem; }
 .res-mail .res-item { flex: 1; min-width: 0; }
@@ -407,6 +408,11 @@ footer::after {
 }
 .flower-art.left { right: 100%; }
 .flower-art.right { left: 100%; transform: scaleX(-1); }
+/* on phones the flowers shrink into the page margin so the form keeps its width */
+@media (max-width: 560px) {
+  .flower-frame { width: calc(100% - 56px); }
+  .flower-art { width: 44px; }
+}
 
 .flower-art path {
   fill: none;
