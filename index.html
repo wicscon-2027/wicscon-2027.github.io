@@ -214,7 +214,7 @@
     </div>
   </section>
 
-  <section class="pink from-crimson last">
+  <section class="pink from-crimson">
     <svg class="swell flip" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path class="wash" d="M0 0C160 -2 330 2 452 34C600 72 700 132 900 158C1120 186 1300 150 1530 166C1740 180 1860 214 1924 262V321H0Z"/><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
     <div class="wrap sponsors" id="sponsors">
       <div>
@@ -259,8 +259,101 @@
       </div>
     </div>
   </section>
+  <section class="crimson from-pink last">
+    <svg class="swell flip" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path class="wash" d="M0 0C160 -2 330 2 452 34C600 72 700 132 900 158C1120 186 1300 150 1530 166C1740 180 1860 214 1924 262V321H0Z"/><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
+    <div class="wrap sponsors" id="sponsors">
+      <div>
+        <h2>Mark your new year resolutions</h2>
+        <p class="lead">Write an email to your future self to check up on your new year's resolutions! Sent randomly during the year.</p>
+      </div>
+      <div class="flower-frame">
+        <div class="pink res-mail">
+          <div><strong>Subject:</strong> Your New Year resolutions</div>
+          <hr>
+          <div><input class="res-email" type="email" placeholder="Your email" aria-label="Your email"></div>
+          <div>Hi <input class="res-name" type="text" placeholder="Your name" aria-label="Your name">,</div>
+          <div>Here are your resolutions for 2027. Hope you're keeping to them!</div>
+
+          <div class="res-row">1. <input class="res-item" type="text" placeholder="Resolution one" aria-label="Resolution one"></div>
+          <div class="res-row">2. <input class="res-item" type="text" placeholder="Resolution two" aria-label="Resolution two"></div>
+          <div class="res-row">3. <input class="res-item" type="text" placeholder="Resolution three" aria-label="Resolution three"></div>
+
+          <button type="button" onclick="sendResolutions(this)">Email me this</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const frame = document.querySelector('.flower-frame');
+        const pink = '#e0809c', blue = '#8fb0e8', lilac = '#b79ae0';
+
+        const flower = (x, y, size, color) => `
+          <g transform="translate(${x} ${y}) scale(${size})"><g class="bloom">
+            ${[0, 72, 144, 216, 288].map(a =>
+              `<ellipse cy="-9" rx="6" ry="9" transform="rotate(${a})"
+                fill="${color}" fill-opacity=".5" stroke="${color}" stroke-width="1.2"/>`).join('')}
+            <circle r="4" fill="#01014d" stroke="#f5e6e9" stroke-width="1.5"/>
+          </g></g>`;
+
+        // every stem starts at x=80, which is the edge of the box
+        const stems = [
+          'M80 90H62L30 58V45',
+          'M80 135L65 120H52',
+          'M80 150H55L35 170H22',
+          'M80 235H64L44 215H36',
+          'M80 285H60L40 305V318'
+        ].map(d => `<path pathLength="1" d="${d}"/>`).join('');
+
+        const art = stems +
+          flower(30, 40, 1.2, pink) + flower(50, 120, .7, blue) +
+          flower(20, 170, 1, lilac) + flower(34, 215, .8, blue) +
+          flower(40, 320, 1.1, pink);
+
+        ['left', 'right'].forEach(side =>
+          frame.insertAdjacentHTML('beforeend',
+            `<svg class="flower-art ${side}" aria-hidden="true" viewBox="0 0 80 350"
+              preserveAspectRatio="xMaxYMid meet">${art}</svg>`));
+      })();
+    </script>
+    <script>
+      window.addEventListener('load', () => {
+        const frame = document.querySelector('.flower-frame');
+
+        new IntersectionObserver(([entry], observer) => {
+          if (!entry.isIntersecting) return;
+          frame.classList.add('in-view');
+          observer.disconnect();
+        }, { rootMargin: '0px 0px -30% 0px' }).observe(frame);
+      });
+      </script>
+      <script>
+        async function sendResolutions(button) {
+          const card = button.closest('.res-mail');
+          const fields = [...card.querySelectorAll('input')];
+          if (fields.some(f => !f.value.trim() || !f.checkValidity())) {
+            alert('Please fill in every field with a valid email.');
+            return;
+          }
+          const [name, r1, r2, r3] = [...card.querySelectorAll('.res-name, .res-item')].map(f => f.value.trim());
+          const email = card.querySelector('.res-email').value.trim();
+
+          button.disabled = true;
+          try {
+            await fetch('https://script.google.com/macros/s/AKfycbx9APWeud1gcxYVN7EPvZndyM91ZZkrkgO6feuYMGU4Sga5tJ1MZCYyIz_myf9yPcNg/exec', {
+              method: 'POST',
+              mode: 'no-cors',
+              body: new URLSearchParams({ name, email, r1, r2, r3 })
+            });
+            button.textContent = 'Submitted!';
+          } catch {
+            button.disabled = false;
+            alert('Could not submit. Please try again.');
+          }
+        }
+      </script>
+  </section>
 </main>
-<footer class="navy from-pink">
+<footer class="navy from-crimson">
   <svg class="swell" viewBox="0 0 1924 320" preserveAspectRatio="none" aria-hidden="true"><path class="wash" d="M0 0C160 -2 330 2 452 34C600 72 700 132 900 158C1120 186 1300 150 1530 166C1740 180 1860 214 1924 262V321H0Z"/><path d="M381.193 29.7185C306 8.7957 97.6769 -1.11858 0 0.714982V321H1924V311.753C1911.14 290.584 1832.5 225.524 1597 218.796C1422 213.796 1023.96 241.245 781.922 179.237C479.372 101.727 473.299 55.3477 381.193 29.7185Z"/></svg>
   <div class="wrap foot">
     <div>

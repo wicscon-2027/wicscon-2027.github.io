@@ -330,3 +330,105 @@ footer::after {
 }
 /* the whole page fades between light and dark */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+
+/* ---- Resolution mail ---- */
+.res-mail {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 24px;
+  color: #3a0a12;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0 auto 0 auto;
+}
+.res-mail > div { margin-bottom: 0.5rem; }
+.res-mail hr { border: 0; border-top: 1px solid #d09ea8; margin: 0.5rem 0 0.75rem; }
+.res-mail input {
+  box-sizing: border-box;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid #d09ea8;
+  border-radius: 999px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.res-mail .res-name { width: 11rem; }
+.res-mail .res-row { display: flex; align-items: center; gap: 0.5rem; }
+.res-mail .res-item { flex: 1; min-width: 0; }
+.res-mail button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #c3122f;
+  color: #fff;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+:root[data-theme="dark"] .res-mail.pink {
+  background: #07071a;
+  color: #f5e6e9;
+  border: 1px solid #4a2a3a;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] .res-mail hr { border-top-color: #6b3a4a; }
+:root[data-theme="dark"] .res-mail input {
+  background: #17172e;
+  border-color: #6b3a4a;
+  color: #f5e6e9;
+}
+:root[data-theme="dark"] .res-mail input::placeholder { color: #a8949c; }
+:root[data-theme="dark"] .res-mail button:hover { background: #d9213f; }
+
+.res-mail input:focus-visible,
+.res-mail button:focus-visible {
+  outline: 2px solid #d09ea8;
+  outline-offset: 2px;
+}
+
+.flower-frame {
+  position: relative;
+  width: min(440px, 100% - 160px);
+  margin: 40px auto;
+}
+.flower-frame .res-mail { max-width: none; }
+.flower-art {
+  position: absolute;
+  top: 0;
+  width: 80px;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.flower-art.left { right: 100%; }
+.flower-art.right { left: 100%; transform: scaleX(-1); }
+
+.flower-art path {
+  fill: none;
+  stroke: #8fb0e8;
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;   /* hidden until in view */
+  opacity: 0;
+}
+.flower-art .bloom { transform: scale(0); }
+
+.flower-frame.in-view .flower-art path {
+  opacity: 1;
+  animation: sprout 1.2s ease-out forwards;
+}
+.flower-frame.in-view .flower-art .bloom {
+  animation: bloom .6s .9s ease-out forwards;
+}
+@keyframes sprout { to { stroke-dashoffset: 0; } }
+@keyframes bloom { to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-art path { opacity: 1; stroke-dashoffset: 0; animation: none !important; }
+  .flower-art .bloom { transform: none; animation: none !important; }
+}
